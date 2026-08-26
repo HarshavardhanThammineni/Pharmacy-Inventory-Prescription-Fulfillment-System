@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+ 
+<div class="container-fluid p-0">
+ 
+    <!-- SLIDER -->
+    <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+ 
+            <div class="carousel-item active">
+                <img src="~/images/img4.jpg"
+                     class="d-block w-100 slider-img" />
+                <div class="carousel-caption">
+                    <h2>Manage Medicines Efficiently</h2>
+                </div>
+            </div>
+ 
+            <div class="carousel-item">
+                <img src="~/images/img2.jpg"
+                     class="d-block w-100 slider-img" />
+                <div class="carousel-caption">
+                    <h2>Track Inventory Easily</h2>
+                </div>
+            </div>
+ 
+            <div class="carousel-item">
+                <img src="~/images/img3.jpg"
+                     class="d-block w-100 slider-img" />
+                <div class="carousel-caption">
+                    <h2>Manage Suppliers Smoothly</h2>
+                </div>
+            </div>
+ 
+        </div>
+ 
+        <!-- Controls -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+ 
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+ 
+</div>
+
+<div class="container text-center mt-5">
+    <h1 class="display-4">Pharmacy Inventory & Prescription System</h1>
+    <p class="lead">Manage medicines, categories, and suppliers efficiently</p>
+ 
+    <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg mt-3">
+        Get Started
+    </a>
+</div>
+
+
+</div>
+ 

@@ -1,0 +1,28 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Build folders
+bin/
+obj/
+
+# Logs
+*.log
+
+# NuGet packages
+packages/
+
+# Rider/ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# Test results
+TestResults/
+
+# Publish output
+publish/
+
+# OS files
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,92 @@
+﻿@model IEnumerable<PharmaApplication.ViewModels.SupplierViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Supplier</a>
+</p>
+
+@* Added the same table classes used in Category Index *@
+<table class="table table-hover table-bordered mb-0 text-center align-middle">
+    
+    @* Added table-secondary for the header *@
+    <thead class="table-secondary">
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.SupplierName)</th>
+            <th>Address</th> @* Grouped address for cleaner UI if preferred, or keep separate *@
+            <th>@Html.DisplayNameFor(model => model.District)</th>
+            <th>@Html.DisplayNameFor(model => model.State)</th>
+            <th>@Html.DisplayNameFor(model => model.Country)</th>
+            <th>@Html.DisplayNameFor(model => model.Pincode)</th>
+            <th>@Html.DisplayNameFor(model => model.IsActive)</th>
+            <th style="width: 180px;">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">
+                        @Html.DisplayFor(modelItem => item.SupplierName)
+                    </td>
+                    <td>
+                        @* Combined address lines for a tighter table layout *@
+                        @item.AddressLine1 @item.AddressLine2
+                    </td>
+                    <td>@Html.DisplayFor(modelItem => item.District)</td>
+                    <td>@Html.DisplayFor(modelItem => item.State)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Country)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Pincode)</td>
+                    <td>
+                        @if (item.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactive</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <a asp-action="Edit" asp-route-id="@item.SupplierId"
+                               class="btn btn-info btn-sm">Edit</a>
+
+                            @if (item.IsActive)
+                            {
+                                <a asp-action="Delete" asp-route-id="@item.SupplierId"
+                                       class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Are you sure you want to delete this supplier?')">
+                                    Delete
+                                </a>
+                            }
+                            else
+                            {
+                                <a asp-action="Restore" asp-route-id="@item.SupplierId"
+                                       class="btn btn-success btn-sm">
+                                    Restore
+                                </a>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="8" class="text-muted py-4">
+                    No Suppliers Found
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

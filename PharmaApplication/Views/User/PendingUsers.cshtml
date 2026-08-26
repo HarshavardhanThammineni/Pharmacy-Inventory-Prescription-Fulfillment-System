@@ -1,0 +1,33 @@
+﻿@using PharmaComponents.Models
+@model List<Users>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Pending Users</h2>
+
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Requested Role</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.FullName</td>
+            <td>@user.Email</td>
+            <td>@user.RequestedRole</td>
+            <td>
+                <a asp-action="Approve" asp-route-id="@user.Id"
+                   class="btn btn-success btn-sm">Approve</a>
+
+                <a asp-action="Reject" asp-route-id="@user.Id"
+                   class="btn btn-danger btn-sm">Reject</a>
+            </td>
+        </tr>
+    }
+</table>

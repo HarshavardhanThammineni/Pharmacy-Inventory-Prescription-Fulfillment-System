@@ -1,0 +1,90 @@
+﻿@using PharmaApplication.ViewModels
+@model PrescriptionCreateViewModel
+@{
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+    ViewData["Title"] = "Edit Prescription";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-warning">
+        <div class="card-header bg-warning text-dark">
+            <h3 class="card-title mb-0">Edit Prescription</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                
+                <div class="row">
+                    <div class="col-md-6 form-group mb-3">
+                        <label asp-for="PatientName" class="control-label fw-bold"></label>
+                        <input asp-for="PatientName" class="form-control" />
+                    </div>
+                    <div class="col-md-3 form-group mb-3">
+                        <label asp-for="Age" class="control-label fw-bold"></label>
+                        <input asp-for="Age" class="form-control" />
+                    </div>
+                    <div class="col-md-3 form-group mb-3">
+                        <label asp-for="Gender" class="control-label fw-bold"></label>
+                        <select asp-for="Gender" class="form-control">
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr />
+                <h5>Update Medicines</h5>
+                <table class="table table-hover align-middle" id="table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Medicine Name</th>
+                            <th style="width: 150px;">Quantity</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Items.Count; i++)
+                        {
+                            <tr>
+                                <td>
+                                    <input name="Items[@i].MedicineName" value="@Model.Items[i].MedicineName" class="form-control" />
+                                </td>
+                                <td>
+                                    <input name="Items[@i].Quantity" value="@Model.Items[i].Quantity" type="number" class="form-control" />
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="removeRow(this)">&times;</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+                <button type="button" class="btn btn-outline-secondary btn-sm mb-4" onclick="addRow()">+ Add Medicine</button>
+
+                <div class="form-group border-top pt-3">
+                    <button class="btn btn-primary px-4">Update Changes</button>
+                    <a asp-action="Index" class="btn btn-link text-muted">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    let index = @Model.Items.Count;
+    function addRow() {
+        let row = `
+        <tr>
+            <td><input name="Items[${index}].MedicineName" class="form-control"/></td>
+            <td><input name="Items[${index}].Quantity" type="number" class="form-control" value="1"/></td>
+            <td><button type="button" class="btn btn-outline-danger btn-sm" onclick="removeRow(this)">&times;</button></td>
+        </tr>`;
+        document.querySelector("#table tbody").insertAdjacentHTML("beforeend", row);
+        index++;
+    }
+    function removeRow(btn) {
+        btn.closest("tr").remove();
+    }
+</script>

@@ -1,0 +1,157 @@
+﻿@using PharmaComponents
+@model PaginatedList<PharmaApplication.ViewModels.MedicineViewModel>
+
+@{
+    ViewData["Title"] = "Medicines";
+    if (User.IsInRole("StoreKeeper"))
+    {
+        Layout = "~/Views/Shared/_StoreKeeperLayout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    }
+}
+
+<h1>Index</h1>
+
+@* --- Search and Create Header --- *@
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <p class="mb-0">
+        <a asp-action="Create" class="btn btn-primary">Create New Medicine</a>
+    </p>
+
+    <form asp-action="Index" method="get" class="d-flex gap-2">
+        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Search medicines..." style="width: 250px;" />
+        <button type="submit" class="btn btn-secondary">Search</button>
+        @if (!string.IsNullOrEmpty(ViewData["CurrentFilter"] as string))
+        {
+            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+        }
+    </form>
+</div>
+
+<table class="table table-hover table-bordered mb-0 text-center align-middle">
+    <thead class="table-secondary">
+        <tr>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]" class="text-decoration-none text-dark">
+                    Name ↕
+                </a>
+            </th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["CategorySortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]" class="text-decoration-none text-dark">
+                    Category ↕
+                </a>
+            </th>
+            <th>Supplier</th>
+            <th>Description</th>
+            <th>Dates (Mfg - Exp)</th>
+            <th>Unit Price</th>
+            <th>Stock Quantity</th>
+            <th>Status</th>
+            <th style="width: 180px;">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td>
+                        <span class="badge border text-dark">@item.CategoryName</span>
+                    </td>
+                    <td>
+                        <span class="badge border text-dark">@item.SupplierName</span>
+                    </td>
+                    <td style="max-width: 200px;" class="text-truncate" title="@item.Description">
+                        @item.Description
+                    </td>
+                    <td>
+                        <small class="text-muted">M:</small> @item.ManufacturedDate.ToShortDateString() <br />
+                        <small class="text-muted">E:</small> @item.ExpiryDate.ToShortDateString()
+                    </td>
+                    <td>
+                        @item.UnitPrice.ToString("C")
+                    </td>
+                    <td>
+                        @if (item.StockQuantity < 10)
+                        {
+                            <span class="badge bg-danger">@item.StockQuantity (Low)</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">@item.StockQuantity</span>
+                        }
+                    </td>
+                    <td>
+                        @if (item.IsActive)
+                        {
+                            <span class="badge bg-success">Active</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactive</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <a asp-action="Edit" asp-route-id="@item.MedicineId" class="btn btn-info btn-sm">Edit</a>
+                            <a asp-action="Restock" asp-route-id="@item.MedicineId" class="btn btn-info btn-sm">Restock</a>
+                            @if (item.IsActive)
+                            {
+                                <a asp-action="Delete" asp-route-id="@item.MedicineId" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+                            }
+                            else
+                            {
+                                <a asp-action="Restore" asp-route-id="@item.MedicineId" class="btn btn-success btn-sm">Restore</a>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="8" class="text-muted py-4">
+                    No Medicines Found
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* --- Pagination Footer --- *@
+<div class="d-flex justify-content-between align-items-center mt-3">
+    @{
+        var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+        var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+    }
+
+    <div>
+        <a asp-action="Index"
+               asp-route-sortOrder="@ViewData["CurrentSort"]"
+               asp-route-pageNumber="@(Model.PageIndex - 1)"
+               asp-route-currentFilter="@ViewData["CurrentFilter"]"
+               class="btn btn-outline-primary @prevDisabled">
+            Previous
+        </a>
+        
+        <span class="mx-3 text-muted">
+            Page <strong>@Model.PageIndex</strong> of <strong>@Model.TotalPages</strong>
+        </span>
+
+        <a asp-action="Index"
+               asp-route-sortOrder="@ViewData["CurrentSort"]"
+               asp-route-pageNumber="@(Model.PageIndex + 1)"
+               asp-route-currentFilter="@ViewData["CurrentFilter"]"
+               class="btn btn-outline-primary @nextDisabled">
+            Next
+        </a>
+    </div>
+</div>

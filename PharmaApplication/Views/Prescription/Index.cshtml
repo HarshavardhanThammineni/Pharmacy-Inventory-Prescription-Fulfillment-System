@@ -1,0 +1,80 @@
+﻿@using PharmaComponents.Models
+@model List<Prescription>
+@{
+    ViewData["Title"] = "My Prescriptions";
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><i class="bi bi-file-earmark-medical"></i> My Prescriptions</h3>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Create New Prescription
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover table-bordered mb-0 text-center align-middle">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Date Created</th>
+                        <th>Status</th>
+                        <th style="width: 300px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@item.PatientName</td>
+                                <td>@item.CreatedDate.ToShortDateString()</td>
+                                <td>
+                                    @{
+                                        var statusClass = item.Status switch
+                                        {
+                                            "Created" => "bg-secondary",
+                                            "SentToPharmacy" => "bg-primary",
+                                            "InProcess" => "bg-warning text-dark",
+                                            "Completed" => "bg-success",
+                                            "Cancelled" => "bg-danger",
+                                            _ => "bg-light text-dark"
+                                        };
+                                    }
+                                    <span class="badge @statusClass">@item.Status</span>
+                                </td>
+                                <td>
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Details" asp-route-id="@item.PrescriptionId" class="btn btn-sm btn-outline-info">View</a>
+
+                                        @if (item.Status == "Created" || item.Status == "SentToPharmacy")
+                                        {
+                                            <a asp-action="Edit" asp-route-id="@item.PrescriptionId" class="btn btn-sm btn-outline-warning">Edit</a>
+                                            
+                                            <a asp-action="Cancel" asp-route-id="@item.PrescriptionId" class="btn btn-sm btn-outline-danger"
+                                               onclick="return confirm('Are you sure you want to cancel this prescription?')">Cancel</a>
+
+                                            @if (item.Status == "Created")
+                                            {
+                                                <a asp-action="Send" asp-route-id="@item.PrescriptionId" class="btn btn-sm btn-success">Send</a>
+                                            }
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-muted py-4">No prescriptions found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
