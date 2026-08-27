@@ -1,33 +1,57 @@
-﻿@using PharmaComponents.Models
+@using PharmaComponents.Models
 @model List<Users>
 
 @{
+    ViewData["Title"] = "Pending Users";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<h2>Pending Users</h2>
+<div class="page-header">
+    <div>
+        <h1>Pending Users</h1>
+        <div class="page-subtitle">Review and approve new registration requests.</div>
+    </div>
+    <div class="action-buttons">
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to Users</a>
+    </div>
+</div>
 
-<table class="table">
-    <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Requested Role</th>
-        <th>Action</th>
-    </tr>
-
-    @foreach (var user in Model)
-    {
-        <tr>
-            <td>@user.FullName</td>
-            <td>@user.Email</td>
-            <td>@user.RequestedRole</td>
-            <td>
-                <a asp-action="Approve" asp-route-id="@user.Id"
-                   class="btn btn-success btn-sm">Approve</a>
-
-                <a asp-action="Reject" asp-route-id="@user.Id"
-                   class="btn btn-danger btn-sm">Reject</a>
-            </td>
-        </tr>
-    }
-</table>
+<div class="pharma-card p-0">
+    <div class="table-responsive">
+        <table class="table data-table mb-0">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Requested Role</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var user in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@user.FullName</td>
+                            <td>@user.Email</td>
+                            <td><span class="badge border text-dark">@user.RequestedRole</span></td>
+                            <td>
+                                <div class="btn-group">
+                                    <a asp-action="Approve" asp-route-id="@user.Id" class="btn btn-success btn-sm">Approve</a>
+                                    <a asp-action="Reject" asp-route-id="@user.Id" class="btn btn-danger btn-sm">Reject</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-4">No pending users.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

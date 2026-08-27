@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using PharmaComponents.Models;
 using PharmaDatabase;
 using Microsoft.EntityFrameworkCore;
@@ -74,6 +74,13 @@ namespace PharmaApplication.Services
                         {
                             logger.LogInformation("Existing admin status updated to Approved/Active.");
                         }
+                    }
+
+                    // Ensure existing Admin has the Admin role
+                    if (!await userManager.IsInRoleAsync(existingAdmin, "Admin"))
+                    {
+                        await userManager.AddToRoleAsync(existingAdmin, "Admin");
+                        logger.LogInformation("Assigned 'Admin' role to existing admin user.");
                     }
                 }
             }

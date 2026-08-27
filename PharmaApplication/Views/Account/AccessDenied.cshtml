@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="auth-page">
+
+    <div class="auth-container">
+
+        <!-- Branding -->
+        <div class="auth-brand">
+            <div class="auth-brand-mark">P</div>
+
+            <div>
+                <div class="auth-brand-name">PharmaCare</div>
+                <div class="auth-brand-subtitle">
+                    Pharmacy Management Platform
+                </div>
+            </div>
+        </div>
+
+        <!-- Access Denied Card -->
+        <div class="auth-card text-center">
+
+            <div class="auth-header">
+                <h1 class="text-danger">Access Denied</h1>
+                <p>You do not have permission to access this page.</p>
+            </div>
+
+            <div class="mb-4">
+                <p class="text-muted text-start">
+                    If you believe this is a mistake or your account is waiting for approval, please contact your system administrator.
+                </p>
+            </div>
+
+            <div class="auth-actions mt-4">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary w-100">
+                    Return to Home
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,114 @@
+@model PharmaApplication.ViewModels.GoogleRegisterViewModel
+
+@{
+    ViewData["Title"] = "Complete Your Account";
+}
+
+<div class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-header">
+
+                <h1>Complete your account</h1>
+
+                <p>
+                    Your Google account has been verified.
+                    Select your pharmacy role to continue.
+                </p>
+
+            </div>
+
+            <form asp-action="GoogleRegister" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="auth-validation text-danger">
+                </div>
+
+                <div class="auth-field">
+
+                    <label asp-for="Name">
+                        Full name
+                    </label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Enter your name" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <div class="auth-field">
+
+                    <label asp-for="Email">
+                        Google account
+                    </label>
+
+                    <input asp-for="Email"
+                           class="form-control"
+                           readonly />
+
+                </div>
+
+                <div class="auth-field">
+
+                    <label asp-for="RoleName">
+                        Pharmacy role
+                    </label>
+
+                    <select asp-for="RoleName"
+                            class="form-select">
+
+                        <option value="">
+                            Select your role
+                        </option>
+
+                        <option value="Doctor">
+                            Doctor
+                        </option>
+
+                        <option value="Pharmacist">
+                            Pharmacist
+                        </option>
+
+                        <option value="StoreKeeper">
+                            Store Keeper
+                        </option>
+
+                        <option value="Cashier">
+                            Cashier
+                        </option>
+
+                    </select>
+
+                    <span asp-validation-for="RoleName"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary auth-submit">
+                    Submit for Approval
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial"
+        );
+    }
+}

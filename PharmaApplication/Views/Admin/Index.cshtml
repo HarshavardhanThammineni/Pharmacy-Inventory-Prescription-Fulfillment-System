@@ -1,8 +1,139 @@
-﻿
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Admin Dashboard";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<h1>Welcome Admin to the Pharma Application</h1>
+<div class="page-header">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <div class="page-subtitle">Manage system users, view activity, and configure master data.</div>
+    </div>
+</div>
 
+<!-- KPI Summary Strip -->
+<!-- KPI Summary Strip -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-icon-wrapper kpi-primary">
+                <i class="bi bi-people"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-label">Active Users</div>
+                <div class="kpi-value">@ViewBag.ActiveUsersCount</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-icon-wrapper kpi-warning">
+                <i class="bi bi-person-exclamation"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-label">Pending Approvals</div>
+                <div class="kpi-value">@ViewBag.PendingApprovalsCount</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-icon-wrapper kpi-success">
+                <i class="bi bi-capsule"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-label">Medicines</div>
+                <div class="kpi-value">@ViewBag.MedicinesCount</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-3">
+        <div class="kpi-card">
+            <div class="kpi-icon-wrapper kpi-info">
+                <i class="bi bi-tags"></i>
+            </div>
+            <div class="kpi-content">
+                <div class="kpi-label">Categories</div>
+                <div class="kpi-value">@ViewBag.CategoriesCount</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions Section -->
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="pharma-card h-100">
+            <div class="pharma-card-header">
+                <h3><i class="bi bi-shield-check me-2 text-primary"></i> User Management</h3>
+            </div>
+            <div class="d-flex flex-column gap-3 mt-3">
+                <a asp-controller="User" asp-action="Index" class="text-decoration-none d-flex align-items-center p-3 border rounded-3 text-dark hover-bg-light transition-all">
+                    <div class="bg-primary text-white rounded p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-people fs-5"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold">Manage Users</div>
+                        <div class="text-muted small">View, edit, and deactivate system users</div>
+                    </div>
+                    <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                </a>
+                
+                <a asp-controller="User" asp-action="PendingUsers" class="text-decoration-none d-flex align-items-center p-3 border rounded-3 text-dark hover-bg-light transition-all">
+                    <div class="bg-warning text-white rounded p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-person-exclamation fs-5"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold">Review Pending Accounts</div>
+                        <div class="text-muted small">Approve or reject new registration requests</div>
+                    </div>
+                    <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="pharma-card h-100">
+            <div class="pharma-card-header">
+                <h3><i class="bi bi-database me-2 text-success"></i> Master Data</h3>
+            </div>
+            <div class="d-flex flex-column gap-3 mt-3">
+                <a asp-controller="AdminMedicine" asp-action="Index" class="text-decoration-none d-flex align-items-center p-3 border rounded-3 text-dark hover-bg-light transition-all">
+                    <div class="bg-success text-white rounded p-2 me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-capsule fs-5"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold">Medicine Catalog</div>
+                        <div class="text-muted small">Manage the global database of medicines</div>
+                    </div>
+                    <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                </a>
+                
+                <div class="d-flex gap-3">
+                    <a asp-controller="Category" asp-action="Index" class="text-decoration-none flex-grow-1 d-flex align-items-center p-3 border rounded-3 text-dark hover-bg-light transition-all">
+                        <i class="bi bi-tags text-info fs-4 me-3"></i>
+                        <div class="fw-bold">Categories</div>
+                    </a>
+                    
+                    <a asp-controller="Supplier" asp-action="Index" class="text-decoration-none flex-grow-1 d-flex align-items-center p-3 border rounded-3 text-dark hover-bg-light transition-all">
+                        <i class="bi bi-truck text-secondary fs-4 me-3"></i>
+                        <div class="fw-bold">Suppliers</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-bg-light:hover {
+        background-color: var(--pharma-background);
+        border-color: #cbd5e1 !important;
+    }
+    .transition-all {
+        transition: all 0.2s ease;
+    }
+</style>

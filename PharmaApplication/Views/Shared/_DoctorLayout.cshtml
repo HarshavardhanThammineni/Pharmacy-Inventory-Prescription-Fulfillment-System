@@ -1,81 +1,75 @@
-﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Identity
 @using PharmaComponents.Models
 @inject UserManager<Users> UserManager
-
 @{
     var user = await UserManager.GetUserAsync(User);
 }
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8" />
-    <title>Doctor Panel</title>
- 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PharmaCare</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PharmaApplication.styles.css" asp-append-version="true" />
 </head>
- 
-<body>
- 
-    <!-- 🔹 NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container-fluid">
- 
-            <a class="navbar-brand">Doctor Panel</a>
- 
-            <div class="collapse navbar-collapse">
- 
-                <!-- LEFT MENU -->
-                <ul class="navbar-nav me-auto">
- 
-                    <li class="nav-item">
-                        <a class="nav-link text-white"
-                               asp-controller="Prescription"
-                               asp-action="Index">
-                            My Prescriptions
-                        </a>
-                    </li>
- 
-                    <li class="nav-item">
-                        <a class="nav-link text-white"
-                               asp-controller="Prescription"
-                               asp-action="Create">
-                            Create Prescription
-                        </a>
-                    </li>
- 
-                </ul>
- 
-                <!-- RIGHT SIDE -->
-                <ul class="navbar-nav">
- 
-                    <li class="nav-item">
-                        <span class="nav-link text-white">
-                            Hello, Dr.@user.FullName
-                        </span>
-                    </li>
- 
-                    <li class="nav-item">
-                        <a class="nav-link text-warning"
-                               asp-controller="Account"
-                               asp-action="Logout">
-                            Logout
-                        </a>
-                    </li>
- 
-                </ul>
- 
-            </div>
+<body class="pharma-app-layout">
+    
+    <!-- Sidebar -->
+    <aside class="pharma-sidebar" id="sidebar">
+        <a class="pharma-sidebar-brand" asp-controller="Prescription" asp-action="Index">
+            <span class="brand-mark">P</span>
+            <span>Doctor Panel</span>
+        </a>
+        
+        <nav class="pharma-sidebar-nav">
+            <a class="sidebar-nav-link" asp-controller="Prescription" asp-action="Index">
+                <i class="bi bi-grid"></i> My Prescriptions
+            </a>
+            <a class="sidebar-nav-link" asp-controller="Prescription" asp-action="Create">
+                <i class="bi bi-file-earmark-plus"></i> Create Prescription
+            </a>
+        </nav>
+        
+        <div class="pharma-sidebar-footer">
+            @if (user != null)
+            {
+                <div class="text-dark mb-3 fw-bold small">Dr. @user.FullName</div>
+            }
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="btn btn-outline-secondary btn-sm w-100">Logout</button>
+            </form>
         </div>
-    </nav>
- 
-    <!-- 🔹 PAGE CONTENT -->
-    <div class="container mt-4">
-        @RenderBody()
-    </div>
- 
-    @await RenderSectionAsync("Scripts", required: false)
+    </aside>
 
+    <!-- Main Content -->
+    <div class="pharma-main-content">
+        
+        <!-- Mobile Header (Visible only on small screens) -->
+        <header class="d-lg-none bg-white border-bottom p-3 d-flex align-items-center justify-content-between">
+            <div class="fw-bold d-flex align-items-center gap-2">
+                <span class="brand-mark" style="width:30px; height:30px; font-size:0.9rem;">P</span>
+                Doctor
+            </div>
+            <button class="btn btn-light sidebar-toggle-btn" type="button" onclick="document.getElementById('sidebar').classList.toggle('show')">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+        </header>
+
+        <main class="pharma-page flex-grow-1 w-100">
+            @RenderBody()
+        </main>
+
+        <footer class="mt-auto border-top p-4 text-center text-muted small" style="background-color: var(--pharma-surface);">
+            © 2026 PharmaCare — Doctor Workspace
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
- 
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

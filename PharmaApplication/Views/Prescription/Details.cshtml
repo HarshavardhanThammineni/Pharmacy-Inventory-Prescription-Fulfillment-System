@@ -1,52 +1,88 @@
-﻿@using PharmaComponents.Models
+@using PharmaComponents.Models
 @model Prescription
 @{
     ViewData["Title"] = "Prescription Details";
-    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+    if (User.IsInRole("Pharmacist"))
+    {
+        Layout = "~/Views/Shared/_PharmacistLayout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+    }
 }
 
-<div class="container mt-4">
-    <div class="card shadow-sm">
-        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
-            <h4 class="mb-0">Prescription Details</h4>
-            <span class="badge bg-light text-dark">ID: #@Model.PrescriptionId</span>
-        </div>
-        <div class="card-body">
-            <div class="row mb-4">
-                <div class="col-md-6">
-                    <p class="mb-1 text-muted">Patient Information</p>
-                    <h5><strong>@Model.PatientName</strong> (@Model.Gender, @Model.Age years)</h5>
-                </div>
-                <div class="col-md-6 text-md-end">
-                    <p class="mb-1 text-muted">Status</p>
-                    <span class="badge bg-primary fs-6">@Model.Status</span>
-                </div>
-            </div>
+<div class="page-header">
+    <div>
+        <h1>Prescription Details</h1>
+        <div class="page-subtitle">View detailed information for prescription #@Model.PrescriptionId</div>
+    </div>
+    <div class="action-buttons">
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+    </div>
+</div>
 
-            <table class="table table-bordered align-middle">
-                <thead class="table-light">
-                    <tr>
-                        <th>Medicine Name</th>
-                        <th class="text-center" style="width: 150px;">Quantity</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model.Items)
-                    {
-                        <tr>
-                            <td>@item.MedicineName</td>
-                            <td class="text-center">@item.Quantity</td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+<div class="pharma-card p-4 mb-4">
+    <div class="row">
+        <div class="col-md-6">
+            <p class="text-muted mb-1">Patient Information</p>
+            <h4 class="mb-0 text-primary">@Model.PatientName</h4>
+            <div class="text-secondary">@Model.Gender, @Model.Age years</div>
         </div>
-        <div class="card-footer bg-white border-top-0">
-            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
-            @if (Model.Status == "Created" || Model.Status == "SentToPharmacy")
-            {
-                <a asp-action="Edit" asp-route-id="@Model.PrescriptionId" class="btn btn-warning">Edit Prescription</a>
+        <div class="col-md-6 text-md-end mt-3 mt-md-0">
+            <p class="text-muted mb-1">Status</p>
+            @{
+                var statusClass = Model.Status switch
+                {
+                    "Created" => "status-active bg-secondary text-white",
+                    "SentToPharmacy" => "status-active bg-primary text-white",
+                    "InProcess" => "status-active bg-warning text-dark",
+                    "Completed" => "status-success",
+                    "Cancelled" => "status-inactive",
+                    _ => "status-active bg-light text-dark"
+                };
             }
+            <span class="status-badge @statusClass fs-6">@Model.Status</span>
         </div>
     </div>
 </div>
+
+<div class="pharma-card p-0">
+    <div class="table-responsive">
+        <table class="table data-table mb-0">
+            <thead>
+                <tr>
+                    <th>Medicine Name</th>
+                    <th class="text-center" style="width: 150px;">Quantity</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Items != null && Model.Items.Any())
+                {
+                    foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@item.MedicineName</td>
+                            <td class="text-center">
+                                <span class="badge border text-dark fs-6">@item.Quantity</span>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2" class="text-muted text-center py-4">No medicines found in this prescription.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (Model.Status == "Created" || Model.Status == "SentToPharmacy")
+{
+    <div class="mt-4">
+        <a asp-action="Edit" asp-route-id="@Model.PrescriptionId" class="btn btn-warning px-4">Edit Prescription</a>
+    </div>
+}

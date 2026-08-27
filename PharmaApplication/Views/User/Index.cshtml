@@ -1,43 +1,75 @@
-﻿@using PharmaComponents.Models
+@using PharmaComponents.Models
 @model List<Users>
 
 @{
+    ViewData["Title"] = "System Users";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<h2>Users</h2>
+<div class="page-header">
+    <div>
+        <h1>System Users</h1>
+        <div class="page-subtitle">Manage all approved and inactive users in the system.</div>
+    </div>
+    <div class="action-buttons">
+        <a asp-action="PendingUsers" class="btn btn-outline-primary">View Pending Users</a>
+    </div>
+</div>
 
-<table class="table table-striped">
-    <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Role</th>
-        <th>Status</th>
-        <th>Action</th>
-    </tr>
-
-    @foreach (var user in Model)
-    {
-        <tr>
-            <td>@user.FullName</td>
-            <td>@user.Email</td>
-            <td>@user.RequestedRole</td>
-            <td>@(user.IsActive ? "Active" : "Inactive")</td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@user.Id"
-                   class="btn btn-info btn-sm">Edit</a>
-
-                @if (user.IsActive)
+<div class="pharma-card p-0">
+    <div class="table-responsive">
+        <table class="table data-table mb-0">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
                 {
-                    <a asp-action="Delete" asp-route-id="@user.Id"
-                       class="btn btn-danger btn-sm">Delete</a>
+                    foreach (var user in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@user.FullName</td>
+                            <td>@user.Email</td>
+                            <td><span class="badge border text-dark">@user.RequestedRole</span></td>
+                            <td>
+                                @if(user.IsActive)
+                                {
+                                    <span class="status-badge status-active">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-inactive">Inactive</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="btn-group">
+                                    <a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-info btn-sm text-white">Edit</a>
+                                    @if (user.IsActive)
+                                    {
+                                        <a asp-action="Delete" asp-route-id="@user.Id" class="btn btn-danger btn-sm">Delete</a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-action="Restore" asp-route-id="@user.Id" class="btn btn-success btn-sm">Restore</a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
                 }
                 else
                 {
-                    <a asp-action="Restore" asp-route-id="@user.Id"
-                       class="btn btn-success btn-sm">Restore</a>
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">No users found.</td>
+                    </tr>
                 }
-            </td>
-        </tr>
-    }
-</table>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -39,6 +39,10 @@ namespace PharmaApplication.Controllers
             ViewData["CurrentFilter"] = searchString;
 
             var medicines = _service.GetMedicinesQuery();
+
+            // KPI counts — computed before search/pagination so they reflect the full inventory
+            ViewData["TotalMedicines"] = await medicines.CountAsync();
+            ViewData["LowStockCount"] = await medicines.CountAsync(m => m.StockQuantity < 10);
 
             // Search logic
             if (!String.IsNullOrEmpty(searchString))

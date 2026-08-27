@@ -1,53 +1,68 @@
-﻿<!DOCTYPE html>
+@using Microsoft.AspNetCore.Identity
+@using PharmaComponents.Models
+@inject UserManager<Users> UserManager
+@{
+    var user = await UserManager.GetUserAsync(User);
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - StoreKeeper Panel</title>
+    <title>@ViewData["Title"] - PharmaCare</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PharmaApplication.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-success border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Medicine" asp-action="Index">StoreKeeper Panel</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Medicine" asp-action="Index">Manage Inventory</a>
-                        </li>
-                      
-                    </ul>
-                    
-                    <div class="d-flex align-items-center">
-                        <span class="text-white me-3">
-                            <i class="bi bi-person-circle"></i> Hello, @User.Identity.Name
-                        </span>
-                        <form asp-controller="Account" asp-action="Logout" method="post" class="form-inline">
-                            <button type="submit" class="btn btn-warning btn-sm">Logout</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+<body class="pharma-app-layout">
+    
+    <!-- Sidebar -->
+    <aside class="pharma-sidebar" id="sidebar">
+        <a class="pharma-sidebar-brand" asp-controller="Medicine" asp-action="Index">
+            <span class="brand-mark">P</span>
+            <span>StoreKeeper Panel</span>
+        </a>
+        
+        <nav class="pharma-sidebar-nav">
+            <a class="sidebar-nav-link" asp-controller="Medicine" asp-action="Index">
+                <i class="bi bi-box-seam"></i> Manage Inventory
+            </a>
         </nav>
-    </header>
+        
+        <div class="pharma-sidebar-footer">
+            @if (user != null)
+            {
+                <div class="text-dark mb-3 fw-bold small">@user.FullName</div>
+            }
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="btn btn-outline-secondary btn-sm w-100">Logout</button>
+            </form>
+        </div>
+    </aside>
 
-    <div class="container">
-        <main role="main" class="pb-3">
+    <!-- Main Content -->
+    <div class="pharma-main-content">
+        
+        <!-- Mobile Header (Visible only on small screens) -->
+        <header class="d-lg-none bg-white border-bottom p-3 d-flex align-items-center justify-content-between">
+            <div class="fw-bold d-flex align-items-center gap-2">
+                <span class="brand-mark" style="width:30px; height:30px; font-size:0.9rem;">P</span>
+                StoreKeeper
+            </div>
+            <button class="btn btn-light sidebar-toggle-btn" type="button" onclick="document.getElementById('sidebar').classList.toggle('show')">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+        </header>
+
+        <main class="pharma-page flex-grow-1 w-100">
             @RenderBody()
         </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - PharmaApplication - Store Management System
-        </div>
-    </footer>
+        <footer class="mt-auto border-top p-4 text-center text-muted small" style="background-color: var(--pharma-surface);">
+            © 2026 PharmaCare — StoreKeeper Workspace
+        </footer>
+    </div>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

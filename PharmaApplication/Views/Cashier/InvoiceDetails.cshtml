@@ -1,4 +1,4 @@
-﻿@using PharmaComponents.Models
+@using PharmaComponents.Models
 @model Invoice
 
 @{
@@ -6,111 +6,110 @@
     ViewData["Title"] = "Invoice Details";
 }
 
-<div class="container mt-4">
-    <div class="row justify-content-center">
-        <div class="col-md-10">
-            <div class="card shadow-sm mb-4 border-0">
-                <div class="card-header bg-primary text-white p-4">
-                    <div class="row align-items-center">
-                        <div class="col-sm-6">
-                            <h2 class="mb-0">PHARMA INVOICE</h2>
-                            <p class="mb-0 opacity-75">Health Care Excellence</p>
-                        </div>
-                        <div class="col-sm-6 text-sm-end mt-2 mt-sm-0">
-                            <h5 class="mb-0">Invoice #@Model.InvoiceId</h5>
-                            <p class="mb-0">Date: @Model.CreatedDate.ToString("dd MMM yyyy")</p>
-                        </div>
-                    </div>
-                </div>
+<div class="page-header no-print">
+    <div>
+        <h1>Invoice Details</h1>
+        <div class="page-subtitle">View and print invoice #@Model.InvoiceId</div>
+    </div>
+    <div class="action-buttons">
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+    </div>
+</div>
 
-                <div class="card-body p-4">
-                    <div class="row mb-4">
-                        <div class="col-12">
-                            <h6 class="text-uppercase text-muted fw-bold small">Patient Details</h6>
-                            <hr class="mt-1 mb-2" />
-                            <h5 class="text-primary">@Model.Prescription.PatientName</h5>
-                            <p class="text-muted small mb-0">Prescription Ref: #@Model.PrescriptionId</p>
-                        </div>
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="pharma-card p-0 mb-4 border-0 overflow-hidden">
+            <div class="bg-primary text-white p-4">
+                <div class="row align-items-center">
+                    <div class="col-sm-6">
+                        <h2 class="mb-0 text-white">PHARMA INVOICE</h2>
+                        <p class="mb-0 opacity-75">Health Care Excellence</p>
                     </div>
-
-                    <div class="table-responsive">
-                        <table class="table table-hover border">
-                            <thead class="table-light">
-                                <tr>
-                                    <th class="py-3 px-4">Medicine Name</th>
-                                    <th class="py-3 text-center">Quantity</th>
-                                    <th class="py-3 text-end px-4">Subtotal (Estimated)</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var item in Model.Prescription.Items)
-                                {
-                                    <tr>
-                                        <td class="py-3 px-4 fw-medium">@item.MedicineName</td>
-                                        <td class="py-3 text-center">@item.Quantity</td>
-                                        <td class="py-3 text-end px-4">--</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="row justify-content-end mt-4">
-                        <div class="col-md-4">
-                            <div class="d-flex justify-content-between border-top pt-3 mt-2">
-                                <h4 class="fw-bold">Total Amount</h4>
-                                <h4 class="text-primary fw-bold">₹@Model.TotalAmount</h4>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card-footer bg-white p-4 no-print">
-                    <div class="d-flex gap-2 justify-content-center">
-                        <button onclick="window.print()" class="btn btn-success px-4">
-                            <i class="bi bi-printer"></i> Print / Save as PDF
-                        </button>
-                        <a asp-action="Index" class="btn btn-outline-secondary px-4">
-                            Back to List
-                        </a>
+                    <div class="col-sm-6 text-sm-end mt-2 mt-sm-0">
+                        <h5 class="mb-0 text-white">Invoice #@Model.InvoiceId</h5>
+                        <p class="mb-0">Date: @Model.CreatedDate.ToString("dd MMM yyyy")</p>
                     </div>
                 </div>
             </div>
-            
-            <p class="text-center text-muted small no-print">
-                This is a computer-generated document. No signature required.
-            </p>
+
+            <div class="p-4">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <h6 class="text-uppercase text-muted fw-bold small">Patient Details</h6>
+                        <hr class="mt-1 mb-2" />
+                        <h5 class="text-primary">@Model.Prescription.PatientName</h5>
+                        <p class="text-muted small mb-0">Prescription Ref: #@Model.PrescriptionId</p>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table data-table border mb-0">
+                        <thead>
+                            <tr>
+                                <th class="py-3 px-4">Medicine Name</th>
+                                <th class="py-3 text-center">Quantity</th>
+                                <th class="py-3 text-end px-4">Subtotal (Estimated)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Prescription.Items)
+                            {
+                                <tr>
+                                    <td class="py-3 px-4 fw-medium">@item.MedicineName</td>
+                                    <td class="py-3 text-center">@item.Quantity</td>
+                                    <td class="py-3 text-end px-4">--</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="row justify-content-end mt-4">
+                    <div class="col-md-5">
+                        <div class="d-flex justify-content-between border-top pt-3 mt-2">
+                            <h4 class="fw-bold">Total Amount</h4>
+                            <h4 class="text-primary fw-bold">₹@Model.TotalAmount</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-light p-4 no-print text-center border-top">
+                <button onclick="window.print()" class="btn btn-success px-4 me-2">
+                    Print / Save as PDF
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                    Back to List
+                </a>
+            </div>
         </div>
+        
+        <p class="text-center text-muted small no-print">
+            This is a computer-generated document. No signature required.
+        </p>
     </div>
 </div>
 
 <style>
     /* Printing Enhancements */
-    media print {
-        .no-print, .btn, footer, nav {
+    @@media print {
+        .no-print, .btn, footer, nav, .page-header {
             display: none !important;
         }
 
-        .container {
-            width: 100% !important;
-            max-width: 100% !important;
-            margin: 0 !important;
+        .main-content {
             padding: 0 !important;
+            margin: 0 !important;
         }
 
-        .card {
+        .pharma-card {
             border: none !important;
             box-shadow: none !important;
         }
 
-        .card-header {
-            background-color: #0d6efd !important; /* Ensure Bootstrap primary prints */
+        .bg-primary {
+            background-color: #2563eb !important; 
             color: white !important;
-            -webkit-print-color-adjust: exact;
-        }
-
-        .table-light {
-            background-color: #f8f9fa !important;
             -webkit-print-color-adjust: exact;
         }
     }

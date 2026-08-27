@@ -1,4 +1,4 @@
-﻿@using PharmaComponents.Models
+@using PharmaComponents.Models
 @model List<Prescription>
 
 @{
@@ -6,60 +6,88 @@
     ViewData["Title"] = "Cashier - Billing";
 }
 
-<div class="container mt-5">
-    <div class="mb-4">
-        <h2 class="text-primary fw-bold">Cashier Billing</h2>
-        <p class="text-secondary">Manage prescriptions and generate patient invoices</p>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1 fw-bold">Cashier Billing</h1>
+        <p class="text-muted mb-0">Manage prescriptions and generate patient invoices.</p>
     </div>
+</div>
 
-    @if (TempData["Error"] != null)
-    {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            @TempData["Error"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    }
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+        <i class="bi bi-exclamation-octagon-fill me-2"></i> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
 
-    <div class="card shadow-sm border-1">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th class="p-3">Patient Name</th>
-                            <th class="p-3 text-center">Status</th>
-                            <th class="p-3 text-end">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var p in Model)
-                        {
-                            <tr>
-                                <td class="p-3">
-                                    <span class="fw-bold">@p.PatientName</span>
-                                </td>
-                                <td class="p-3 text-center">
-                                    @if (p.Status == "Pending")
-                                    {
-                                        <span class="badge rounded-pill bg-warning text-dark">@p.Status</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="badge rounded-pill bg-info">@p.Status</span>
-                                    }
-                                </td>
-                                <td class="p-3 text-end">
-                                    <a asp-action="GenerateInvoice"
-                                           asp-route-id="@p.PrescriptionId"
-                                           class="btn btn-success btn-sm px-4">
-                                        Generate Invoice
-                                    </a>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<!-- KPI Strip -->
+<div class="row g-4 mb-4">
+    <div class="col-12 col-sm-6 col-xl-4">
+        <div class="kpi-card">
+            <div class="kpi-icon text-warning bg-warning bg-opacity-10">
+                <i class="bi bi-cash-stack"></i>
+            </div>
+            <div class="kpi-details">
+                <div class="kpi-title">Pending Payments</div>
+                <div class="kpi-value">@Model.Count</div>
             </div>
         </div>
+    </div>
+</div>
+
+<div class="pharma-card p-0">
+    <div class="table-responsive">
+        <table class="table data-table mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th class="ps-4">Patient Name</th>
+                    <th>Prescription Status</th>
+                    <th class="text-end pe-4">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="fw-bold text-primary">@p.PatientName</div>
+                            </td>
+                            <td>
+                                @if (p.Status == "Pending")
+                                {
+                                    <span class="status-badge status-low">@p.Status</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-active bg-info text-white">@p.Status</span>
+                                }
+                            </td>
+                            <td class="text-end pe-4">
+                                <a asp-action="GenerateInvoice" asp-route-id="@p.PrescriptionId" class="btn btn-success btn-sm px-4">
+                                    <i class="bi bi-receipt"></i> Generate Invoice
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="3" class="text-muted text-center py-4">No pending prescriptions for billing.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
 </div>

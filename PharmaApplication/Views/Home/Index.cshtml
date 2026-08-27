@@ -1,60 +1,255 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
- 
-<div class="container-fluid p-0">
- 
-    <!-- SLIDER -->
-    <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+
+<section class="home-page">
+
+    <!-- Hero carousel -->
+<section class="hero-section">
+
+    <div id="mainCarousel"
+         class="carousel slide"
+         data-bs-ride="carousel"
+         data-bs-interval="5000">
+
         <div class="carousel-inner">
- 
+
             <div class="carousel-item active">
-                <img src="~/images/img4.jpg"
-                     class="d-block w-100 slider-img" />
-                <div class="carousel-caption">
-                    <h2>Manage Medicines Efficiently</h2>
+                <img src="~/Images/img4.jpg"
+                     class="d-block w-100 slider-img"
+                     alt="Pharmacy medicine inventory" />
+
+                <div class="carousel-overlay"></div>
+
+                <div class="carousel-caption hero-caption">
+                    <div class="container">
+
+                        <span class="hero-badge">
+                            PHARMACY MANAGEMENT PLATFORM
+                        </span>
+
+                        <h2>
+                            Manage medicines with confidence.
+                        </h2>
+
+                        <p>
+                            Keep inventory, suppliers and medicine
+                            records organized in one place.
+                        </p>
+
+                    </div>
                 </div>
             </div>
- 
+
+
             <div class="carousel-item">
-                <img src="~/images/img2.jpg"
-                     class="d-block w-100 slider-img" />
-                <div class="carousel-caption">
-                    <h2>Track Inventory Easily</h2>
+                <img src="~/Images/img2.jpg"
+                     class="d-block w-100 slider-img"
+                     alt="Pharmacy inventory management" />
+
+                <div class="carousel-overlay"></div>
+
+                <div class="carousel-caption hero-caption">
+                    <div class="container">
+
+                        <span class="hero-badge">
+                            INVENTORY CONTROL
+                        </span>
+
+                        <h2>
+                            Know what is in stock.
+                        </h2>
+
+                        <p>
+                            Track medicine quantities and keep
+                            inventory information up to date.
+                        </p>
+
+                    </div>
                 </div>
             </div>
- 
+
+
             <div class="carousel-item">
-                <img src="~/images/img3.jpg"
-                     class="d-block w-100 slider-img" />
-                <div class="carousel-caption">
-                    <h2>Manage Suppliers Smoothly</h2>
+                <img src="~/Images/img3.jpg"
+                     class="d-block w-100 slider-img"
+                     alt="Pharmacy supplier management" />
+
+                <div class="carousel-overlay"></div>
+
+                <div class="carousel-caption hero-caption">
+                    <div class="container">
+
+                        <span class="hero-badge">
+                            SUPPLIER MANAGEMENT
+                        </span>
+
+                        <h2>
+                            Keep your supply chain organized.
+                        </h2>
+
+                        <p>
+                            Manage supplier information alongside
+                            your pharmacy inventory.
+                        </p>
+
+                    </div>
                 </div>
             </div>
- 
+
         </div>
- 
-        <!-- Controls -->
-        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+
+
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#mainCarousel"
+                data-bs-slide="prev"
+                aria-label="Previous slide">
+
             <span class="carousel-control-prev-icon"></span>
+
         </button>
- 
-        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+
+
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#mainCarousel"
+                data-bs-slide="next"
+                aria-label="Next slide">
+
             <span class="carousel-control-next-icon"></span>
+
         </button>
+
+
+        <div class="carousel-indicators">
+
+            <button type="button"
+                    data-bs-target="#mainCarousel"
+                    data-bs-slide-to="0"
+                    class="active"
+                    aria-current="true"
+                    aria-label="Slide 1"></button>
+
+            <button type="button"
+                    data-bs-target="#mainCarousel"
+                    data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+
+            <button type="button"
+                    data-bs-target="#mainCarousel"
+                    data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+
+        </div>
+
     </div>
- 
-</div>
 
-<div class="container text-center mt-5">
-    <h1 class="display-4">Pharmacy Inventory & Prescription System</h1>
-    <p class="lead">Manage medicines, categories, and suppliers efficiently</p>
- 
-    <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg mt-3">
-        Get Started
-    </a>
-</div>
+</section>
+
+    <!-- Main introduction -->
+    <section class="home-intro">
+
+        <div class="container text-center">
+
+            <span class="section-eyebrow">
+                PHARMACY MANAGEMENT PLATFORM
+            </span>
+
+            <h1>
+                Pharmacy Inventory &amp;
+                <span>Prescription System</span>
+            </h1>
+
+            <p class="lead">
+                Manage medicines, inventory, suppliers and prescriptions
+                through one streamlined platform.
+            </p>
+
+            <div class="home-actions">
+
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="btn btn-primary btn-lg">
+                    Get Started
+                </a>
+
+                <a href="#features"
+                   class="btn btn-outline-secondary btn-lg">
+                    Explore Features
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
 
 
-</div>
- 
+    <!-- Features -->
+    <section id="features" class="features-section">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            💊
+                        </div>
+
+                        <h3>Medicine Management</h3>
+
+                        <p>
+                            Manage medicine records, categories,
+                            suppliers, pricing and stock information.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            📦
+                        </div>
+
+                        <h3>Inventory Control</h3>
+
+                        <p>
+                            Keep track of stock quantities and
+                            maintain accurate inventory records.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+
+                        <div class="feature-icon">
+                            📋
+                        </div>
+
+                        <h3>Prescription Fulfillment</h3>
+
+                        <p>
+                            Manage prescriptions and support the
+                            fulfillment workflow from creation to completion.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
