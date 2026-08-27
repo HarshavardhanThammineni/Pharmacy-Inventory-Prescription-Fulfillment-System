@@ -5,42 +5,42 @@ PharmaCare is a pharmacy staff-workflow management system covering the internal 
 ## Screenshots
 
 <div align="center">
-  <img src="PharmaApplication/wwwroot/images/screenshots/home.png" alt="Home Page" width="800"/>
+  <img src="PharmaApplication/wwwroot/Images/screenshots/home.png" alt="Home Page" width="800"/>
   <br>
   <em>Home Page — entry point for staff.</em>
   <br><br>
 
-  <img src="PharmaApplication/wwwroot/images/screenshots/login.png" alt="Login Page" width="800"/>
+  <img src="PharmaApplication/wwwroot/Images/screenshots/login.png" alt="Login Page" width="800"/>
   <br>
   <em>Login Page — secure access with Google OAuth support.</em>
   <br><br>
 
-  <img src="PharmaApplication/wwwroot/images/screenshots/register.png" alt="Register Page" width="800"/>
+  <img src="PharmaApplication/wwwroot/Images/screenshots/register.png" alt="Register Page" width="800"/>
   <br>
   <em>Registration — new staff accounts pend Admin approval.</em>
   <br><br>
 
-  <img src="PharmaApplication/wwwroot/images/screenshots/admin-dashboard.png" alt="Admin Dashboard" width="800"/>
+  <img src="PharmaApplication/wwwroot/Images/screenshots/admin-dashboard.png" alt="Admin Dashboard" width="800"/>
   <br>
   <em>Admin Dashboard — user governance and system-wide visibility.</em>
   <br><br>
 
-  <img src="PharmaApplication/wwwroot/images/screenshots/doctor-dashboard.png" alt="Doctor Dashboard" width="800"/>
+  <img src="PharmaApplication/wwwroot/Images/screenshots/doctor-dashboard.png" alt="Doctor Dashboard" width="800"/>
   <br>
   <em>Doctor Dashboard — manage patient prescriptions efficiently.</em>
   <br><br>
 
-  <img src="PharmaApplication/wwwroot/images/screenshots/pharmacist-dashboard.png" alt="Pharmacist Dashboard" width="800"/>
+  <img src="PharmaApplication/wwwroot/Images/screenshots/pharmacist-dashboard.png" alt="Pharmacist Dashboard" width="800"/>
   <br>
   <em>Pharmacist Dashboard — review and validate incoming prescriptions.</em>
   <br><br>
 
-  <img src="PharmaApplication/wwwroot/images/screenshots/cashier-dashboard.png" alt="Cashier Dashboard" width="800"/>
+  <img src="PharmaApplication/wwwroot/Images/screenshots/cashier-dashboard.png" alt="Cashier Dashboard" width="800"/>
   <br>
   <em>Cashier Dashboard — handle pending payments and invoice history.</em>
   <br><br>
 
-  <img src="PharmaApplication/wwwroot/images/screenshots/storekeeper-dashboard.png" alt="StoreKeeper Dashboard" width="800"/>
+  <img src="PharmaApplication/wwwroot/Images/screenshots/storekeeper-dashboard.png" alt="StoreKeeper Dashboard" width="800"/>
   <br>
   <em>StoreKeeper Dashboard — inventory management with real-time stock KPIs.</em>
 </div>
