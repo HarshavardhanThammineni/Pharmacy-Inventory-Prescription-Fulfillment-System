@@ -1,34 +1,90 @@
-﻿@model PharmaApplication.ViewModels.RegisterViewModel
+@model PharmaApplication.ViewModels.RegisterViewModel
 
-<h2>Register</h2>
+@{
+    ViewData["Title"] = "Create Account";
+}
 
-<form asp-action="Register">
+<div class="auth-page">
 
-    <div class="mb-3">
-        <label>Name</label>
-        <input asp-for="Name" class="form-control" />
+    <div class="auth-container">
+
+        <!-- Branding -->
+        <div class="auth-brand">
+            <div class="auth-brand-mark">P</div>
+
+            <div>
+                <div class="auth-brand-name">PharmaCare</div>
+                <div class="auth-brand-subtitle">
+                    Pharmacy Management Platform
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Card -->
+        <div class="auth-card">
+
+            <div class="auth-header">
+                <h1>Create Account</h1>
+                <p>Register for your pharmacy workspace.</p>
+            </div>
+
+            <form asp-action="Register" method="post">
+
+                <div asp-validation-summary="ModelOnly" class="auth-validation text-danger"></div>
+
+                <!-- Name -->
+                <div class="auth-field">
+                    <label asp-for="Name">Name</label>
+                    <input asp-for="Name" class="form-control" placeholder="John Doe" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="auth-field">
+                    <label asp-for="Email">Email address</label>
+                    <input asp-for="Email" class="form-control" type="email" placeholder="you@example.com" autocomplete="email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <!-- Password -->
+                <div class="auth-field">
+                    <label asp-for="Password">Password</label>
+                    <input asp-for="Password" class="form-control" type="password" placeholder="Create a password" autocomplete="new-password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <!-- Role -->
+                <div class="auth-field">
+                    <label asp-for="RoleName">Role</label>
+                    <select asp-for="RoleName" class="form-select">
+                        <option value="Doctor">Doctor</option>
+                        <option value="Pharmacist">Pharmacist</option>
+                        <option value="StoreKeeper">StoreKeeper</option>
+                        <option value="Cashier">Cashier</option>
+                    </select>
+                    <span asp-validation-for="RoleName" class="text-danger"></span>
+                </div>
+
+                <!-- Register -->
+                <button type="submit" class="btn btn-primary auth-submit mt-2">
+                    Register
+                </button>
+
+            </form>
+
+            <div class="auth-footer mt-4">
+                <span>Already have an account?</span>
+                <a asp-controller="Account" asp-action="Login">Sign in</a>
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="mb-3">
-        <label>Email</label>
-        <input asp-for="Email" class="form-control" />
-    </div>
+</div>
 
-    <div class="mb-3">
-        <label>Password</label>
-        <input asp-for="Password" type="password" class="form-control" />
-    </div>
-
-    <div class="mb-3">
-        <label>Role</label>
-        <select asp-for="RoleName" class="form-control">
-            <option>Doctor</option>
-            <option>Pharmacist</option>
-            <option>StoreKeeper</option>
-            <option>Cashier</option>
-        </select>
-    </div>
-
-    <button class="btn btn-primary">Register</button>
-
-</form>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

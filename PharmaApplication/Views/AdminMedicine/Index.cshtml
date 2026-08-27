@@ -1,4 +1,4 @@
-﻿@using PharmaComponents
+@using PharmaComponents
 @model PaginatedList<PharmaApplication.ViewModels.MedicineViewModel>
 
 @{
@@ -10,118 +10,104 @@
     
 }
 
-<h1>Index</h1>
-
-@* --- Search and Create Header --- *@
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <p class="mb-0">
-        <a asp-action="Create" class="btn btn-primary">Create New Medicine</a>
-    </p>
-
-    <form asp-action="Index" method="get" class="d-flex gap-2">
-        <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control" placeholder="Search medicines..." style="width: 250px;" />
-        <button type="submit" class="btn btn-secondary">Search</button>
-        @if (!string.IsNullOrEmpty(ViewData["CurrentFilter"] as string))
-        {
-            <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
-        }
-    </form>
+<div class="page-header">
+    <div>
+        <h1>Medicine Catalog</h1>
+        <div class="page-subtitle">View all master data for medicines.</div>
+    </div>
+    <div class="action-buttons d-flex gap-3 align-items-center">
+        <form asp-action="Index" method="get" class="d-flex gap-2 mb-0">
+            <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" class="form-control form-control-sm" placeholder="Search..." style="width: 200px;" />
+            <button type="submit" class="btn btn-sm btn-outline-primary">Search</button>
+            @if (!string.IsNullOrEmpty(ViewData["CurrentFilter"] as string))
+            {
+                <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Clear</a>
+            }
+        </form>
+    </div>
 </div>
 
-<table class="table table-hover table-bordered mb-0 text-center align-middle">
-    <thead class="table-secondary">
-        <tr>
-            <th>
-                <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]" class="text-decoration-none text-dark">
-                    Name ↕
-                </a>
-            </th>
-            <th>
-                <a asp-action="Index" asp-route-sortOrder="@ViewData["CategorySortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]" class="text-decoration-none text-dark">
-                    Category ↕
-                </a>
-            </th>
-            <th>Supplier</th>
-            <th>Description</th>
-            <th>Dates (Mfg - Exp)</th>
-            <th>Unit Price</th>
-            <th>Stock Quantity</th>
-            <th>Status</th>
-            @* <th style="width: 180px;">Action</th> *@
-        </tr>
-    </thead>
-    <tbody>
-        @if (Model != null && Model.Any())
-        {
-            @foreach (var item in Model)
-            {
+<div class="pharma-card p-0">
+    <div class="table-responsive">
+        <table class="table data-table mb-0 text-center align-middle">
+            <thead>
                 <tr>
-                    <td class="fw-semibold">
-                        @Html.DisplayFor(modelItem => item.Name)
-                    </td>
-                    <td>
-                        <span class="badge border text-dark">@item.CategoryName</span>
-                    </td>
-                    <td>
-                        <span class="badge border text-dark">@item.SupplierName</span>
-                    </td>
-                    <td style="max-width: 200px;" class="text-truncate" title="@item.Description">
-                        @item.Description
-                    </td>
-                    <td>
-                        <small class="text-muted">M:</small> @item.ManufacturedDate.ToShortDateString() <br />
-                        <small class="text-muted">E:</small> @item.ExpiryDate.ToShortDateString()
-                    </td>
-                    <td>
-                        @item.UnitPrice.ToString("C")
-                    </td>
-                    <td>
-                        @if (item.StockQuantity < 10)
-                        {
-                            <span class="badge bg-danger">@item.StockQuantity (Low)</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-success">@item.StockQuantity</span>
-                        }
-                    </td>
-                    <td>
-                        @if (item.IsActive)
-                        {
-                            <span class="badge bg-success">Active</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-danger">Inactive</span>
-                        }
-                    </td>
-                    @* <td>
-                        <div class="btn-group" role="group">
-                            <a asp-action="Edit" asp-route-id="@item.MedicineId" class="btn btn-info btn-sm">Edit</a>
-                            <a asp-action="Restock" asp-route-id="@item.MedicineId" class="btn btn-info btn-sm">Restock</a>
-                            @if (item.IsActive)
-                            {
-                                <a asp-action="Delete" asp-route-id="@item.MedicineId" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
-                            }
-                            else
-                            {
-                                <a asp-action="Restore" asp-route-id="@item.MedicineId" class="btn btn-success btn-sm">Restore</a>
-                            }
-                        </div>
-                    </td> *@
+                    <th>
+                        <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]" class="text-decoration-none text-dark">
+                            Name ↕
+                        </a>
+                    </th>
+                    <th>
+                        <a asp-action="Index" asp-route-sortOrder="@ViewData["CategorySortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]" class="text-decoration-none text-dark">
+                            Category ↕
+                        </a>
+                    </th>
+                    <th>Supplier</th>
+                    <th>Description</th>
+                    <th>Dates (Mfg - Exp)</th>
+                    <th>Unit Price</th>
+                    <th>Stock Quantity</th>
+                    <th>Status</th>
                 </tr>
-            }
-        }
-        else
-        {
-            <tr>
-                <td colspan="8" class="text-muted py-4">
-                    No Medicines Found
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">
+                                @Html.DisplayFor(modelItem => item.Name)
+                            </td>
+                            <td>
+                                <span class="badge border text-dark">@item.CategoryName</span>
+                            </td>
+                            <td>
+                                <span class="badge border text-dark">@item.SupplierName</span>
+                            </td>
+                            <td style="max-width: 200px;" class="text-truncate" title="@item.Description">
+                                @item.Description
+                            </td>
+                            <td>
+                                <small class="text-muted">M:</small> @item.ManufacturedDate.ToShortDateString() <br />
+                                <small class="text-muted">E:</small> @item.ExpiryDate.ToShortDateString()
+                            </td>
+                            <td>
+                                @item.UnitPrice.ToString("C")
+                            </td>
+                            <td>
+                                @if (item.StockQuantity < 10)
+                                {
+                                    <span class="status-badge status-inactive bg-danger">@item.StockQuantity (Low)</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-active bg-success text-white">@item.StockQuantity</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.IsActive)
+                                {
+                                    <span class="status-badge status-active">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-inactive">Inactive</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">No Medicines Found</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
 
 @* --- Pagination Footer --- *@
 <div class="d-flex justify-content-between align-items-center mt-3">

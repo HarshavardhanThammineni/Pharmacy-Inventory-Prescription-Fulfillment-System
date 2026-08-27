@@ -1,62 +1,131 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - PharmaApplication</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/PharmaApplication.styles.css" asp-append-version="true" />
+
+    <title>@ViewData["Title"] - PharmaCare</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/PharmaApplication.styles.css"
+          asp-append-version="true" />
 </head>
-<body>
+
+<body class="d-flex flex-column min-vh-100">
+
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-info border-bottom box-shadow mb-3 ">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">PharmaApplication</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+        <nav class="navbar navbar-expand-lg pharma-navbar">
+            <div class="container">
+
+                <a class="navbar-brand pharma-brand"
+                   asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <span class="brand-mark">P</span>
+                    <span>PharmaCare</span>
+
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavigation"
+                        aria-controls="mainNavigation"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
                     <span class="navbar-toggler-icon"></span>
+
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        
-                    </ul>
-                    <ul class="navbar-nav ms-auto align-items-center">
+
+                <div class="collapse navbar-collapse"
+                     id="mainNavigation">
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark " asp-controller="Account" asp-action="Login">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Home
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <div class="navbar-actions">
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-primary nav-register">Logout</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="nav-login"
+                               asp-controller="Account"
+                               asp-action="Login">
                                 Login
                             </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark " asp-controller="Account" asp-action="Register">
-                                Register
+
+                            <a class="btn btn-primary nav-register"
+                               asp-controller="Account"
+                               asp-action="Register">
+                                Create Account
                             </a>
-                        </li>
-                    </ul>
+                        }
+                    </div>
 
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
+    <main class="flex-grow-1 w-100">
+        @RenderBody()
+    </main>
+
+    <footer class="pharma-footer mt-auto w-100">
         <div class="container">
-            &copy; 2026 - PharmaApplication - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+
+            <div class="footer-content">
+
+                <div>
+                    <div class="footer-brand">PharmaCare</div>
+                    <p class="footer-description">
+                        Pharmacy inventory and prescription management.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <a asp-controller="Home" asp-action="Privacy">
+                        Privacy
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 PharmaCare</span>
+                <span>Pharmacy Management Platform</span>
+            </div>
+
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

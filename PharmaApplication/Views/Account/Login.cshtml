@@ -1,52 +1,172 @@
-﻿@model PharmaApplication.ViewModels.LoginViewModel
+@model PharmaApplication.ViewModels.LoginViewModel
 
 @{
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = "Sign In";
 }
 
-<div class="container d-flex justify-content-center align-items-center" style="height: 80vh;">
-   
-    <div class="card shadow p-4" style="width: 400px;">
-       
-        <h3 class="text-center mb-4">Login</h3>
+<div class="auth-page">
 
-        <form asp-action="Login" method="post">
+    <div class="auth-container">
 
-            <!-- Validation Summary -->
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <!-- Branding -->
+        <div class="auth-brand">
+            <div class="auth-brand-mark">P</div>
 
-            <!-- Email -->
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" placeholder="Enter email" />
-                <span asp-validation-for="Email" class="text-danger"></span>
+            <div>
+                <div class="auth-brand-name">PharmaCare</div>
+                <div class="auth-brand-subtitle">
+                    Pharmacy Management Platform
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Login Card -->
+        <div class="auth-card">
+
+            <div class="auth-header">
+
+                <h1>Welcome back</h1>
+
+                <p>
+                    Sign in to access your pharmacy workspace.
+                </p>
+
             </div>
 
-            <!-- Password -->
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
-                <input asp-for="Password" class="form-control" placeholder="Enter password" />
-                <span asp-validation-for="Password" class="text-danger"></span>
-            </div>
 
-            <!-- Remember Me -->
-            <div class="form-check mb-3">
-                <input asp-for="RememberMe" class="form-check-input" />
-                <label asp-for="RememberMe" class="form-check-label"></label>
-            </div>
+            <form asp-action="Login" method="post">
 
-            <!-- Login Button -->
-            <div class="d-grid">
-                <button type="submit" class="btn btn-primary">
-                    Login
+                <div asp-validation-summary="ModelOnly"
+                     class="auth-validation">
+                </div>
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @TempData["Error"]
+                    </div>
+                }
+
+
+                <!-- Email -->
+
+                <div class="auth-field">
+
+                    <label asp-for="Email">
+                        Email address
+                    </label>
+
+                    <input asp-for="Email"
+                           class="form-control"
+                           type="email"
+                           placeholder="you@example.com"
+                           autocomplete="email" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="auth-field">
+
+                    <label asp-for="Password">
+                        Password
+                    </label>
+
+                    <input asp-for="Password"
+                           class="form-control"
+                           type="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password" />
+
+                    <span asp-validation-for="Password"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- Remember me -->
+
+                <div class="remember-row d-flex justify-content-between align-items-center">
+
+                    <div class="form-check">
+
+                        <input asp-for="RememberMe"
+                               class="form-check-input" />
+
+                        <label asp-for="RememberMe"
+                               class="form-check-label">
+                            Remember me
+                        </label>
+
+                    </div>
+
+                    <a asp-controller="Account"
+                       asp-action="ForgotPassword"
+                       class="forgot-password mb-0">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <!-- Login -->
+
+                <button type="submit"
+                        class="btn btn-primary auth-submit">
+                    Sign In
                 </button>
+
+            </form>
+
+
+            <!-- Divider -->
+
+            <div class="auth-divider">
+                <span>or continue with</span>
             </div>
 
-        </form>
+
+            <!-- Google -->
+
+            <a asp-controller="Account"
+               asp-action="GoogleLogin"
+               class="google-login">
+
+                <span class="google-icon">G</span>
+
+                <span>
+                    Sign in with Google
+                </span>
+
+            </a>
+
+
+            <!-- Register -->
+
+            <div class="auth-footer">
+
+                <span>Don't have an account?</span>
+
+                <a asp-controller="Account"
+                   asp-action="Register">
+                    Create an account
+                </a>
+
+            </div>
+
+        </div>
 
     </div>
 
 </div>
+
 
 @section Scripts {
     @{

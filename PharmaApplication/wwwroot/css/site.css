@@ -1,37 +1,1142 @@
-html {
-  font-size: 14px;
+:root {
+    --pharma-primary: #2563eb;
+    --pharma-primary-dark: #1d4ed8;
+    --pharma-text: #172033;
+    --pharma-muted: #64748b;
+    --pharma-border: #e2e8f0;
+    --pharma-surface: #ffffff;
+    --pharma-background: #f8fafc;
 }
 
-@media (min-width: 768px) {
-  html {
+html {
     font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
-  
+    margin: 0;
+    min-height: 100vh;
+    background: var(--pharma-background);
+    color: var(--pharma-text);
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* =============================
+   Navigation
+============================= */
+
+.pharma-navbar {
+    min-height: 72px;
+    background: var(--pharma-surface);
+    border-bottom: 1px solid var(--pharma-border);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.pharma-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--pharma-text) !important;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
-.slider-img{
-    height:250px;
-    object-fit:cover;
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 10px;
+
+    background: var(--pharma-primary);
+    color: white;
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.pharma-navbar .nav-link {
+    color: #475569;
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    transition: color 0.2s ease;
+}
+
+.pharma-navbar .nav-link:hover {
+    color: var(--pharma-primary);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-login {
+    color: #475569;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-login:hover {
+    color: var(--pharma-primary);
+}
+
+.nav-register {
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* =============================
+   Buttons
+============================= */
+
+.btn-primary {
+    background-color: var(--pharma-primary);
+    border-color: var(--pharma-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--pharma-primary-dark);
+    border-color: var(--pharma-primary-dark);
+}
+
+/* =============================
+   Main content
+============================= */
+
+main {
+    min-height: calc(100vh - 150px);
+}
+
+/* =============================
+   Footer
+============================= */
+
+.pharma-footer {
+    margin-top: 4rem;
+    padding: 2.5rem 0 1.25rem;
+
+    background: #0f172a;
+    color: #cbd5e1;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.footer-brand {
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.footer-description {
+    margin: 0.5rem 0 0;
+    color: #94a3b8;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding-top: 1rem;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    color: #94a3b8;
+    font-size: 0.875rem;
+}
+
+/* =============================
+   Forms
+============================= */
+
+.form-control,
+.form-select {
+    border-color: var(--pharma-border);
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--pharma-primary);
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.12);
+}
+
+/* =============================
+   Home page
+============================= */
+
+.home-page {
+    background: var(--pharma-background);
+}
+
+/* =============================
+   Hero carousel
+============================= */
+
+.hero-section {
+    width: 100%;
+    overflow: hidden;
+}
+
+.slider-img {
+    height: 430px;
+    object-fit: cover;
+}
+
+.carousel-item {
+    position: relative;
+}
+
+.carousel-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(15, 23, 42, 0.82) 0%,
+            rgba(15, 23, 42, 0.55) 45%,
+            rgba(15, 23, 42, 0.15) 100%
+        );
+}
+
+.hero-caption {
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 100%;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+
+    text-align: left;
+}
+
+.hero-caption .container {
+    padding: 0 4rem;
+}
+
+.hero-badge {
+    display: inline-block;
+
+    margin-bottom: 1rem;
+    padding: 0.4rem 0.75rem;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+}
+
+.hero-caption h2 {
+    max-width: 650px;
+    margin-bottom: 1rem;
+
+    color: white;
+
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+}
+
+.hero-caption p {
+    max-width: 580px;
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.carousel-indicators {
+    margin-bottom: 1.5rem;
+}
+
+.carousel-indicators button {
+    width: 28px;
+    height: 4px;
+
+    border: 0;
+    border-radius: 999px;
+}
+
+/* =============================
+   Introduction
+============================= */
+
+.home-intro {
+    padding: 5rem 1rem;
+    text-align: center;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 1rem;
+
+    color: var(--pharma-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.home-intro h1 {
+    max-width: 900px;
+    margin: 0 auto;
+
+    color: var(--pharma-text);
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+}
+
+.home-intro h1 span {
+    color: var(--pharma-primary);
+}
+
+.home-intro .lead {
+    max-width: 680px;
+    margin: 1.5rem auto 0;
+
+    color: var(--pharma-muted);
+    font-size: 1.15rem;
+}
+
+.home-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    margin-top: 2rem;
+}
+
+.home-actions .btn {
+    min-width: 150px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* =============================
+   Features
+============================= */
+
+.features-section {
+    padding: 1rem 1rem 5rem;
+}
+
+.feature-card {
+    height: 100%;
+    padding: 2rem;
+
+    background: white;
+    border: 1px solid var(--pharma-border);
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09);
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.25rem;
+
+    background: #eff6ff;
+    border-radius: 12px;
+
+    font-size: 1.4rem;
+}
+
+.feature-card h3 {
+    margin-bottom: 0.75rem;
+
+    color: var(--pharma-text);
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.feature-card p {
+    margin: 0;
+
+    color: var(--pharma-muted);
+    line-height: 1.7;
+}
+
+/* =============================
+   Responsive navigation
+============================= */
+
+@media (max-width: 991.98px) {
+
+    .navbar-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        padding: 1rem 0;
+    }
+
+    .nav-login {
+        padding: 0.5rem 0;
+    }
+
+    .nav-register {
+        text-align: center;
+    }
+
+}
+
+/* =============================
+   Responsive home page
+============================= */
+
+@media (max-width: 767.98px) {
+
+    .slider-img {
+        height: 360px;
+    }
+
+    .hero-caption .container {
+        padding: 0 2rem;
+    }
+
+    .hero-caption h2 {
+        font-size: 2rem;
+    }
+
+    .hero-caption p {
+        font-size: 0.95rem;
+    }
+
+    .home-intro {
+        padding: 3.5rem 1rem;
+    }
+
+    .home-actions {
+        flex-direction: column;
+    }
+
+    .home-actions .btn {
+        width: 100%;
+    }
+
+    .footer-content,
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .footer-content {
+        gap: 1rem;
+    }
+
+}
+
+/* =============================
+   Authentication
+============================= */
+
+.auth-page {
+    min-height: calc(100vh - 150px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 4rem 1rem;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(37, 99, 235, 0.08),
+            transparent 35%
+        ),
+        var(--pharma-background);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    margin-bottom: 1.5rem;
+}
+
+.auth-brand-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+
+    background: var(--pharma-primary);
+    color: white;
+
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.auth-brand-name {
+    color: var(--pharma-text);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.auth-brand-subtitle {
+    color: var(--pharma-muted);
+    font-size: 0.75rem;
+}
+
+.auth-card {
+    padding: 2.25rem;
+
+    background: var(--pharma-surface);
+
+    border: 1px solid var(--pharma-border);
+    border-radius: 16px;
+
+    box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+.auth-header {
+    margin-bottom: 2rem;
+}
+
+.auth-header h1 {
+    margin-bottom: 0.5rem;
+
+    color: var(--pharma-text);
+
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.auth-header p {
+    margin: 0;
+
+    color: var(--pharma-muted);
+}
+
+.auth-field {
+    margin-bottom: 1.25rem;
+}
+
+.auth-field label {
+    display: block;
+
+    margin-bottom: 0.5rem;
+
+    color: var(--pharma-text);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.auth-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 1rem;
+}
+
+.auth-label-row label {
+    margin-bottom: 0.5rem;
+}
+
+.forgot-password {
+    margin-bottom: 0.5rem;
+
+    color: var(--pharma-primary);
+
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    color: var(--pharma-primary-dark);
+    text-decoration: underline;
+}
+
+.auth-field .form-control {
+    min-height: 48px;
+
+    padding: 0.7rem 0.85rem;
+}
+
+.remember-row {
+    margin-bottom: 1.5rem;
+}
+
+.remember-row .form-check-label {
+    color: var(--pharma-muted);
+    font-size: 0.9rem;
+}
+
+.auth-submit {
+    width: 100%;
+    min-height: 48px;
+
+    border-radius: 8px;
+
+    font-weight: 600;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    margin: 1.5rem 0;
+
+    color: var(--pharma-muted);
+
+    font-size: 0.8rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: var(--pharma-border);
+}
+
+.google-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    width: 100%;
+    min-height: 48px;
+
+    border: 1px solid var(--pharma-border);
+    border-radius: 8px;
+
+    background: white;
+    color: var(--pharma-text);
+
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.google-login:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: var(--pharma-text);
+}
+
+.google-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+    height: 24px;
+
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.auth-footer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+
+    margin-top: 1.75rem;
+
+    color: var(--pharma-muted);
+
+    font-size: 0.9rem;
+}
+
+.auth-footer a {
+    color: var(--pharma-primary);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    color: var(--pharma-primary-dark);
+    text-decoration: underline;
+}
+
+.auth-validation {
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 575.98px) {
+
+    .auth-page {
+        padding: 2rem 1rem;
+    }
+
+    .auth-card {
+        padding: 1.5rem;
+    }
+
+    .auth-label-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0;
+    }
+
+}
+
+/* =============================
+   Dashboards & Shared Utilities
+============================= */
+
+.pharma-page {
+    padding: 2rem 1rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--pharma-border);
+}
+
+.page-header h1,
+.page-header h2 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--pharma-text);
+}
+
+.page-header .page-subtitle {
+    color: var(--pharma-muted);
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.pharma-card {
+    background: var(--pharma-surface);
+    border: 1px solid var(--pharma-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.pharma-card-header {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--pharma-border);
+}
+
+.pharma-card-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--pharma-text);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-stat-card {
+    background: var(--pharma-surface);
+    border: 1px solid var(--pharma-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+}
+
+.stat-label {
+    color: var(--pharma-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--pharma-text);
+}
+
+/* =============================
+   Tables
+============================= */
+
+.table-responsive {
+    border-radius: 8px;
+    border: 1px solid var(--pharma-border);
+}
+
+.data-table {
+    margin-bottom: 0;
+    width: 100%;
+}
+
+.data-table th {
+    background-color: #f1f5f9;
+    color: var(--pharma-text);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.25rem;
+    border-bottom: 2px solid var(--pharma-border);
+    white-space: nowrap;
+}
+
+.data-table td {
+    padding: 1rem 1.25rem;
+    vertical-align: middle;
+    color: var(--pharma-text);
+    border-bottom: 1px solid var(--pharma-border);
+}
+
+.data-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =============================
+   Badges
+============================= */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+}
+
+.status-active, .status-success {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-inactive, .status-danger, .status-low {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+.status-pending, .status-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-info {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.status-neutral {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+/* Form layouts */
+.form-card {
+    max-width: 800px;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--pharma-text);
+    margin-bottom: 0.5rem;
+}
+
+.btn-group .btn {
+    border-radius: 6px;
+    margin-right: 4px;
+}
+
+.btn-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.875rem;
+}
+
+/* =============================
+   App Sidebar Layout
+============================= */
+.pharma-app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.pharma-sidebar {
+    width: 260px;
+    background-color: var(--pharma-surface); /* Light sidebar */
+    color: var(--pharma-text);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    z-index: 1030;
+    transition: transform 0.3s ease;
+    border-right: 1px solid var(--pharma-border);
+}
+
+.pharma-sidebar-brand {
+    padding: 1.5rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--pharma-text);
+    text-decoration: none;
+    font-size: 1.35rem;
+    font-weight: 700;
+    border-bottom: 1px solid var(--pharma-border);
+}
+
+.pharma-sidebar-brand:hover {
+    color: var(--pharma-primary);
+}
+
+.pharma-sidebar-nav {
+    flex-grow: 1;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.sidebar-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.85rem 1.2rem;
+    border-radius: 8px;
+    color: var(--pharma-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+
+.sidebar-nav-link i {
+    font-size: 1.15rem;
+    opacity: 0.8;
+}
+
+.sidebar-nav-link:hover, .sidebar-nav-link:focus {
+    background-color: var(--pharma-background);
+    color: var(--pharma-primary);
+}
+
+.sidebar-nav-link.active {
+    background-color: rgba(37, 99, 235, 0.08); /* Light primary tint */
+    color: var(--pharma-primary);
+    font-weight: 700;
+}
+
+.sidebar-nav-link.active i {
+    opacity: 1;
+}
+
+.pharma-sidebar-footer {
+    padding: 1.5rem 1rem;
+    border-top: 1px solid var(--pharma-border);
+}
+
+.pharma-main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; /* Prevents flex overflow */
+    background: var(--pharma-background);
+}
+
+.sidebar-toggle-btn {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    .pharma-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+    }
+    .pharma-sidebar.show {
+        transform: translateX(0);
+        box-shadow: 4px 0 25px rgba(0,0,0,0.15);
+    }
+    .sidebar-toggle-btn {
+        display: inline-flex;
+    }
+}
+
+/* =============================
+   KPI Cards
+============================= */
+.kpi-card {
+    background: var(--pharma-surface);
+    border: 1px solid var(--pharma-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+}
+
+.kpi-icon-wrapper {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+/* Variant colors for KPI icons using brand palette */
+.kpi-primary {
+    background-color: rgba(37, 99, 235, 0.1);
+    color: var(--pharma-primary);
+}
+
+.kpi-warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+}
+
+.kpi-success {
+    background-color: rgba(16, 185, 129, 0.1);
+    color: #059669;
+}
+
+.kpi-info {
+    background-color: rgba(14, 165, 233, 0.1);
+    color: #0284c7;
+}
+
+.kpi-content {
+    flex-grow: 1;
+}
+
+.kpi-label {
+    color: var(--pharma-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.kpi-value {
+    color: var(--pharma-text);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.kpi-empty {
+    color: var(--pharma-muted);
+    font-weight: 400;
 }

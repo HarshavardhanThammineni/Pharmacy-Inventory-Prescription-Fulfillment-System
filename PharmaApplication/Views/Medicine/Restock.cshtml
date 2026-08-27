@@ -1,25 +1,44 @@
-﻿@model PharmaApplication.ViewModels.MedicineViewModel
+@model PharmaApplication.ViewModels.MedicineViewModel
 
 @{
-    Layout = "~/Views/Shared/_StoreKeeperLayout.cshtml";
+    ViewData["Title"] = "Restock Medicine";
+    if (User.IsInRole("StoreKeeper"))
+    {
+        Layout = "~/Views/Shared/_StoreKeeperLayout.cshtml";
+    }
+    else
+    {
+        Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    }
 }
 
-<h2>Restock Medicine</h2>
-
-<form method="post">
-    <input type="hidden" asp-for="MedicineId" />
-
-    <div class="form-group">
-        <label>Medicine</label>
-        <input value="@Model.Name" class="form-control" readonly />
+<div class="page-header">
+    <div>
+        <h1>Restock Medicine</h1>
+        <div class="page-subtitle">Add stock quantity to the selected medicine.</div>
     </div>
-
-    <div class="form-group">
-        <label>Quantity to Add</label>
-        <input name="quantity" type="number" class="form-control" required />
+    <div class="action-buttons">
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
     </div>
+</div>
 
-    <br />
+<div class="pharma-card form-card">
+    <form method="post">
+        <input type="hidden" asp-for="MedicineId" />
 
-    <button class="btn btn-success">Update Stock</button>
-</form>
+        <div class="form-group mb-3">
+            <label class="form-label">Medicine</label>
+            <input value="@Model.Name" class="form-control bg-light" readonly />
+        </div>
+
+        <div class="form-group mb-4">
+            <label class="form-label">Quantity to Add</label>
+            <input name="quantity" type="number" class="form-control" required min="1" />
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success px-4">Update Stock</button>
+            <a asp-action="Index" class="btn btn-light">Cancel</a>
+        </div>
+    </form>
+</div>

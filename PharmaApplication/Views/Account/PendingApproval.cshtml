@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Pending Approval";
+}
+
+<div class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-card text-center">
+
+            <div class="auth-brand-mark mx-auto mb-3">
+                ✓
+            </div>
+
+            <div class="auth-header">
+
+                <h1>Account submitted</h1>
+
+                <p>
+                    Your account has been created successfully
+                    and is waiting for administrator approval.
+                </p>
+
+            </div>
+
+            <p class="text-muted">
+                Once your account is approved, you can sign in
+                using Google.
+            </p>
+
+            <a asp-controller="Account"
+               asp-action="Login"
+               class="btn btn-primary auth-submit mt-3">
+                Back to Sign In
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
